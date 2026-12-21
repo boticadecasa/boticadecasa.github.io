@@ -1,0 +1,7 @@
+# Este sitio no se busca: se llega a el escaneando el QR de un frasco.
+# Fuera de los buscadores por dos motivos, y ninguno es tecnico: que el regalo
+# no se destripe antes del 31 de diciembre de 2026, y que las paginas hablan de
+# un jardin y de un monte concretos. No es privacidad —el repo es publico— pero
+# no hay por que ponerlo en bandeja.
+User-agent: *
+Disallow: /

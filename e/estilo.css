@@ -1,0 +1,257 @@
+/* Botica de casa — hoja unica, compartida por todas las secciones.
+   Se descarga una vez y la cachea el navegador: por eso las secciones
+   que se cargan despues pesan solo lo que pesa su texto. */
+:root{
+  --t:#2a2320; --m:#6b5f56; --b:#d8cec1; --p:#faf7f1; --c:#fff;
+  --a:#7a3b2e; --a2:#9c5a46; --s:0 1px 2px rgba(42,35,32,.06),0 4px 14px rgba(42,35,32,.05);
+  /* el paspartu de las laminas no cambia con el modo oscuro: una estampa
+     montada sigue siendo de papel crema aunque la pared este a oscuras */
+  --mat:#f4efe3; --mat2:#e7dfcd;
+}
+@media(prefers-color-scheme:dark){
+  :root{--t:#e8e2d8; --m:#a79b8f; --b:#413a33; --p:#171513; --c:#1f1c19;
+        --a:#d79a85; --a2:#e6b3a0; --s:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--t);
+  font:18px/1.72 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  -webkit-text-size-adjust:100%;overflow-wrap:break-word;
+  font-kerning:normal;font-variant-ligatures:common-ligatures}
+/* 34rem a 18px son unos 66 caracteres por linea, que es la medida
+   en la que el ojo vuelve al principio del renglon sin perderse */
+.w{max-width:34rem;margin:0 auto;padding:0 1.2rem 4.5rem}
+p,li,blockquote{hyphens:auto;-webkit-hyphens:auto}
+::selection{background:color-mix(in srgb,var(--a) 22%,transparent)}
+
+/* ---- barra superior, solo dentro de una seccion ---- */
+.barra{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--p) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--b);margin-bottom:1.4rem}
+.barra div{max-width:34rem;margin:0 auto;padding:.55rem 1.15rem;display:flex;
+  justify-content:space-between;align-items:baseline;gap:1rem}
+.barra a{font-size:.9rem;text-decoration:none}
+.barra a:hover{text-decoration:underline}
+.barra span{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--m)}
+.oculto{display:none}
+
+/* ---- portada ---- */
+.port{text-align:center;padding:2.6rem 0 .4rem}
+.port h1{font-size:2.1rem;line-height:1.1;margin:.6rem 0 .2rem;letter-spacing:.005em}
+.port .lema{color:var(--m);font-style:italic;margin:0}
+.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.17em;color:var(--m);margin:0}
+
+/* ---- orla: el mismo filete con losange que llevan las etiquetas ---- */
+.orla{height:13px;margin:1.9rem auto;background-color:var(--b);
+  -webkit-mask:center/auto 13px no-repeat var(--orla);mask:center/auto 13px no-repeat var(--orla)}
+:root{--orla:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 13'%3E%3Cg fill='%23000'%3E%3Ccircle cx='5' cy='6.5' r='1.9'/%3E%3Ccircle cx='185' cy='6.5' r='1.9'/%3E%3Cpolygon points='11,6.5 78,4.9 78,8.1'/%3E%3Cpolygon points='179,6.5 112,4.9 112,8.1'/%3E%3Cpolygon points='83,6.5 95,1.6 107,6.5 95,11.4'/%3E%3C/g%3E%3C/svg%3E")}
+.orla.fina{height:9px;-webkit-mask-size:auto 9px;mask-size:auto 9px;opacity:.75}
+
+/* ---- texto ---- */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+h1{font-size:2rem;line-height:1.14;margin:.2rem 0 .15rem;letter-spacing:-.008em}
+h2{font-size:1.4rem;line-height:1.25;margin:2.6rem 0 .55rem;letter-spacing:-.005em}
+/* un filete corto bajo cada h2: separa los bloques largos sin meter ruido */
+h2::after{content:"";display:block;width:2.4rem;height:1px;background:var(--b);
+  margin:.55rem 0 0}
+h3{font-size:1.1rem;margin:1.8rem 0 .3rem}
+h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.13em;color:var(--m);
+  margin:1.6rem 0 .3rem;font-weight:700}
+p,ul,ol{margin:.65rem 0}
+ul,ol{padding-left:1.15rem}
+li{margin:.38rem 0;padding-left:.1rem}
+a{color:var(--a);text-underline-offset:2px}
+a:hover{color:var(--a2)}
+a:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:2px}
+.sub{color:var(--m);font-style:italic;margin:.15rem 0 1rem}
+.lead{font-size:1.1rem;line-height:1.6}
+.small{font-size:.9rem;color:var(--m)}
+abbr{text-decoration:none;border-bottom:1px dotted var(--m)}
+em{font-style:italic}
+
+/* ---- laminas: cada grabado va montado como una estampa ----
+   El paspartu es crema en los dos modos a proposito. Invertir un grabado
+   para el modo oscuro le arruina las aguadas y el papel; una estampa
+   montada, en cambio, se ve igual de bien colgada en una pared oscura. */
+.lam{margin:1.8rem 0;padding:0;text-align:center}
+.lam .marco{display:block;background:var(--mat);max-width:23rem;margin:0 auto;
+  border:1px solid var(--mat2);border-radius:3px;padding:.9rem .9rem .8rem;
+  box-shadow:var(--s);position:relative}
+.lam.ancha .marco{max-width:none}
+.lam .marco::after{content:"";position:absolute;inset:.45rem;
+  border:1px solid color-mix(in srgb,var(--mat2) 70%,transparent);
+  border-radius:1px;pointer-events:none}
+.lam img{display:block;width:100%;height:auto;margin:0 auto;
+  mix-blend-mode:multiply;border-radius:1px}
+.lam figcaption{font-size:.82rem;line-height:1.5;color:var(--m);
+  margin:.55rem auto 0;max-width:30rem;font-style:italic}
+.lam figcaption b{font-style:normal;font-weight:400;color:var(--t)}
+.lam figcaption .fuente{display:block;font-style:normal;font-size:.75rem;
+  letter-spacing:.01em;margin-top:.2rem}
+/* la del frontispicio, en la portada */
+.lam.front{margin:.4rem auto 1.3rem}
+.lam.front .marco{max-width:26rem}
+
+/* ---- la lupa: la lamina a pantalla completa ---- */
+.lam img[data-lupa]{cursor:zoom-in}
+.lam img:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+.lupa{position:fixed;inset:0;z-index:50;background:rgba(18,15,13,.93);
+  display:flex;align-items:center;justify-content:center;padding:1.2rem;
+  cursor:zoom-out;animation:asoma .16s ease-out}
+@keyframes asoma{from{opacity:0}to{opacity:1}}
+.lupa-caja{max-width:100%;max-height:100%;display:flex;flex-direction:column;
+  align-items:center;gap:.7rem}
+/* la lamina entra pequeña y se sustituye por la grande cuando llega */
+.lupa-caja img{transition:opacity .3s ease}
+.lupa-caja img[data-cargando]{opacity:.88}
+.lupa-caja img{max-width:100%;max-height:78vh;width:auto;height:auto;
+  background:var(--mat);padding:.7rem;border-radius:3px;object-fit:contain}
+.lupa-pie{color:#d8cfc2;font-size:.84rem;line-height:1.5;text-align:center;
+  max-width:34rem;font-style:italic;cursor:auto}
+.lupa-pie b{font-style:normal;font-weight:400;color:#f2ece1}
+.lupa-pie a{color:#e6b3a0}
+.lupa-pie .fuente{display:block;font-style:normal;font-size:.76rem;margin-top:.25rem}
+.lupa-x{position:absolute;top:.5rem;right:.7rem;background:none;border:0;
+  color:#d8cfc2;font-size:2.1rem;line-height:1;cursor:pointer;padding:.2rem .5rem}
+.lupa-x:hover{color:#fff}
+.lupa-x:focus-visible{outline:2px solid #e6b3a0;outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.lupa{animation:none}}
+
+/* ---- rejilla de piezas en la portada ---- */
+.rej{display:grid;gap:.6rem;grid-template-columns:1fr;margin:1.2rem 0}
+@media(min-width:30rem){.rej{grid-template-columns:1fr 1fr}}
+.pza{display:block;background:var(--c);border:1px solid var(--b);border-radius:9px;
+  padding:.75rem .9rem;text-decoration:none;color:var(--t);box-shadow:var(--s);
+  transition:transform .13s ease,border-color .13s ease}
+.pza:hover{transform:translateY(-2px);border-color:var(--a)}
+.pza b{display:block;font-size:1rem;line-height:1.25}
+.pza span{display:block;font-size:.85rem;color:var(--m);margin-top:.15rem;font-style:italic}
+.pza.pdte{opacity:.62}
+
+/* ---- lista de plantas ---- */
+.plt{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .3rem;padding:0;list-style:none}
+.plt li{margin:0}
+.plt a{display:inline-block;background:var(--c);border:1px solid var(--b);border-radius:999px;
+  padding:.22rem .7rem;font-size:.92rem;text-decoration:none;color:var(--t)}
+.plt a:hover{border-color:var(--a);color:var(--a)}
+
+/* ---- cajas ---- */
+.card{background:var(--c);border:1px solid var(--b);border-radius:9px;
+  padding:.85rem 1rem;margin:1.3rem 0;box-shadow:var(--s)}
+.card>:first-child{margin-top:0}
+.card>:last-child{margin-bottom:0}
+.warn{border-left:4px solid var(--a)}
+.nota{border-left:4px solid var(--m);background:none;box-shadow:none}
+
+/* ---- lo practico, arriba del todo ----
+   Va ANTES de la lamina a proposito. La historia del grabado puede esperar;
+   el "cuatro dias en nevera" del aceite de albahaca, no. Quien escanea el QR
+   con el bote en la mano tiene que encontrar aqui lo que necesita. */
+.uso{border:1px solid var(--b);border-left:3px solid var(--m);background:var(--c);
+  border-radius:0 7px 7px 0;padding:.8rem 1rem;margin:1.1rem 0 1.7rem;
+  font-size:.95rem;line-height:1.56;box-shadow:var(--s)}
+/* Dos columnas de verdad, y la rejilla va en el BLOQUE, no en cada parrafo:
+   asi las etiquetas comparten una sola columna y quedan alineadas entre filas.
+   Con `min-width` en el <b> la columna existia solo en la primera linea —lo que
+   se partia volvia al margen izquierdo— y una etiqueta larga empujaba su texto
+   y desalineaba la fila. `display:contents` en el <p> es lo que deja que sus
+   dos hijos sean celdas de la rejilla del bloque.
+   fit-content(9rem): la columna se ajusta a la etiqueta mas larga de ESE bloque,
+   pero no pasa de 9rem; «Cómo saber que ha salido» se parte en dos lineas en vez
+   de comerse media caja. */
+.uso{display:grid;grid-template-columns:fit-content(9rem) 1fr;
+  column-gap:.9rem;row-gap:.5rem}
+.uso p{display:contents}
+.uso b{font-size:.7rem;text-transform:uppercase;line-height:1.5;
+  letter-spacing:.085em;font-weight:700;color:var(--m)}
+/* el aceite de albahaca es el unico que puede hacer daño: su ficha se marca */
+.uso.grave{border-left:4px solid var(--a)}
+.uso.grave b{color:var(--a)}
+/* En estrecho no hay sitio para dos columnas: cada etiqueta sobre su texto. */
+@media(max-width:430px){
+  .uso{display:block}
+  .uso p{display:block;margin:.4rem 0}
+  .uso p:first-child{margin-top:0} .uso p:last-child{margin-bottom:0}
+  .uso b{display:block;margin-bottom:.1rem}
+}
+
+/* ---- sellos de evidencia ---- */
+.ev{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;
+  display:inline-block;padding:.16rem .55rem;border:1px solid currentColor;border-radius:999px;
+  white-space:nowrap;vertical-align:.08em}
+.e3{color:#2f6b3f}.e2{color:#8a6410}.e1{color:var(--m)}.e0{color:#6a4a86}
+@media(prefers-color-scheme:dark){.e3{color:#7fc191}.e2{color:#d9b25c}.e0{color:#b79ad3}}
+
+blockquote{margin:1.1rem 0 1.1rem .1rem;padding:.15rem 0 .15rem 1.1rem;
+  border-left:3px solid var(--b);color:var(--m);font-style:italic;
+  hanging-punctuation:first}
+blockquote p{margin:.35rem 0}
+blockquote cite{display:block;font-style:normal;font-size:.84rem;margin-top:.35rem}
+
+.ref{font-size:.89rem;padding-left:1.1rem}
+.ref li{margin:.4rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1.2rem 0;
+  font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--b);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--m);font-weight:700}
+
+/* ---- tablas: apiladas por defecto, no solo en el movil ----
+   El 10-dic esto se arreglo solo por debajo de 33rem, y el arreglo se quedo
+   corto por una razon que no se vio entonces: **la columna de texto nunca
+   pasa de 506 px** (.w son 34rem menos el padding), y el punto de ruptura
+   esta en 528 px de ventana. O sea que una tabla tiene los mismos ~500 px en
+   una ventana de 600 px que en un monitor de 2000: si no cabe, no cabe en
+   ningun ancho, y ensanchar la ventana no arregla nada.
+
+   Medidas las doce tablas del sitio, diez piden entre 1,6 y 4,7 veces ese
+   ancho. Asi que lo apilado deja de ser la excepcion del movil y pasa a ser
+   lo normal: cada fila es un bloque y cada celda lleva encima el nombre de su
+   columna, que el HTML guarda en data-col.
+
+   Se libran las que de verdad caben, marcadas con class="cabe" en el HTML, y
+   esas siguen apilandose solo en estrecho. Quien añada una tabla no tiene que
+   acordarse de nada: `herramientas/comprobar.py` mide y avisa si la marca no
+   corresponde.
+
+   Todo va en @media screen a proposito: al imprimir vuelve a ser una tabla de
+   verdad, que en un A4 si cabe. */
+@media screen{
+  table:not(.cabe){display:block;margin:1rem 0}
+  table:not(.cabe) tbody{display:block}
+  table:not(.cabe) tr.cab{display:none}
+  table:not(.cabe) tr{display:block;padding:.65rem 0;border-bottom:1px solid var(--b)}
+  table:not(.cabe) tr:last-child{border-bottom:0}
+  table:not(.cabe) td{display:block;border:0;padding:.12rem 0}
+  table:not(.cabe) td[data-col]::before{content:attr(data-col);display:block;
+    font-size:.67rem;text-transform:uppercase;letter-spacing:.09em;
+    font-weight:700;color:var(--m)}
+}
+/* Y las cortas, apiladas solo cuando tampoco ellas caben. */
+@media screen and (max-width:33rem){
+  table.cabe{display:block;margin:1rem 0}
+  table.cabe tbody{display:block}
+  table.cabe tr.cab{display:none}
+  table.cabe tr{display:block;padding:.65rem 0;border-bottom:1px solid var(--b)}
+  table.cabe tr:last-child{border-bottom:0}
+  table.cabe td{display:block;border:0;padding:.12rem 0}
+  table.cabe td[data-col]::before{content:attr(data-col);display:block;
+    font-size:.67rem;text-transform:uppercase;letter-spacing:.09em;
+    font-weight:700;color:var(--m)}
+}
+
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--b);
+  font-size:.88rem;color:var(--m)}
+#cargando{padding:2rem 0;color:var(--m);font-style:italic}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- en papel: son recetas, alguien las imprimira ---- */
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .barra,footer,.pza:hover{display:none}
+  .w{max-width:none}
+  .card{box-shadow:none;break-inside:avoid}
+  .lam{break-inside:avoid}.lam .marco{box-shadow:none;background:none;border:none}.lam .marco::after{display:none}
+  a{color:#000}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555;word-break:break-all}
+  h2,h3{break-after:avoid}
+}
