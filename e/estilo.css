@@ -126,6 +126,11 @@ em{font-style:italic}
 .pza:hover{transform:translateY(-2px);border-color:var(--a)}
 .pza b{display:block;font-size:1rem;line-height:1.25}
 .pza span{display:block;font-size:.85rem;color:var(--m);margin-top:.15rem;font-style:italic}
+/* Sin usuarios desde el 22-dic: se puso el 10 para el aceite de albahaca, cuando su
+   pagina era un apunte de 1,1 KB. Hoy son 16,3 KB y es la seccion mas larga del sitio,
+   ademas de la unica pieza que puede hacer dano si se guarda mal: atenuarla era
+   justo lo contrario de lo que hace falta. Se deja la regla por si otra pieza nace a
+   medias. */
 .pza.pdte{opacity:.62}
 
 /* ---- lista de plantas ---- */

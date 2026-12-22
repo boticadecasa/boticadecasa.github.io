@@ -1,5 +1,5 @@
 /* Guarda el sitio entero en el movil la primera vez que se abre, para que
-   funcione sin cobertura. Son unos 2219 KB: la portada, las 33 secciones, los
+   funcione sin cobertura. Son unos 2229 KB: la portada, las 33 secciones, los
    grabados y la hoja de estilo. Las laminas en alta (i/g/) NO van aqui: pesan
    8,6 MB y solo se guardan si alguien amplia esa lamina.
 
@@ -7,7 +7,7 @@
    fichero cambia el sello, se instala una cache nueva y se borra la vieja.
    Si se tocan ficheros a mano, hay que regenerar este fichero con
    "python3 herramientas/sw.py" o el movil seguira sirviendo lo anterior. */
-var CACHE = 'botica-0f5f9be6de';
+var CACHE = 'botica-21240a577c';
 var FICHEROS = [
  "./",
  "index.html",
